@@ -1,0 +1,41 @@
+---
+# Pandoc + Eisvogel metadata for the combined OWASP OT Top 10 PDF.
+# See https://github.com/Wandmalfarbe/pandoc-latex-template for the variables.
+title: "OWASP OT Top 10"
+subtitle: "The Top 10 Operational Technology Security Risks"
+# footer-left carries the edition year and is passed by pdf/build.sh
+lang: en
+
+# Number only the ten risk chapters, two levels deep (1, 1.1, 1.2 ...).
+# assemble.py marks every other heading `.unnumbered`.
+numbersections: true
+secnumdepth: 2
+
+# No Eisvogel title page: pdf/style.tex draws the cover, imprint, part openers
+# and back cover in the OWASP blue of the foundation's slide template.
+titlepage: false
+
+# Table of contents
+toc: true
+toc-own-page: true
+toc-depth: 2
+
+# Links. otblue is defined in pdf/style.tex, which also holds the rest of the
+# LaTeX preamble: build.sh passes it with --include-in-header, and that
+# replaces a header-includes block here, so none is set in this file.
+colorlinks: true
+linkcolor: otblue
+urlcolor: otblue
+toccolor: otblue
+# The running head's outer slot shows the current chapter (assemble.py emits a
+# \markright per chapter); the edition stays in the footer.
+header-right: "\\rightmark"
+
+# Tables / code / layout
+table-use-row-colors: true
+code-block-font-size: "\\small"
+# 3.0cm side margins give a ~90-characters-per-line measure - the compromise
+# between the old 2.2cm (~103 characters, hard to read, strained justification)
+# and the bookish 3.6cm, which looked too airy.
+geometry: "a4paper,left=3cm,right=3cm,top=2.5cm,bottom=2.7cm"
+...
